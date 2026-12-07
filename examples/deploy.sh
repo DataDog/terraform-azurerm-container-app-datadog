@@ -47,7 +47,7 @@ resource_group_name = \"$rg_name\"
 subscription_id     = \"$sub_id\"
 environment_name    = \"$env_name\"
 image               = \"$image\"" >terraform.tfvars
-    terraform init -upgrade || { echo "failed to init $runtime" && continue; }
+    terraform init || { echo "failed to init $runtime" && continue; }
     terraform apply -auto-approve -compact-warnings
     cd ..
 done
