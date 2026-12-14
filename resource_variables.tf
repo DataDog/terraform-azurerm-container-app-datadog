@@ -7,7 +7,7 @@ variable "container_app_environment_id" {
   type        = string
   nullable    = false
   description = <<DESCRIPTION
-The ID of the Container App Environment to host this Container App.
+The ID of the Container App Environment within which this Container App should exist.
 DESCRIPTION
 }
 
@@ -31,7 +31,7 @@ variable "resource_group_name" {
   type        = string
   nullable    = false
   description = <<DESCRIPTION
-The name of the resource group in which the Container App Environment is to be created. Changing this forces a new resource to be created.
+The name of the resource group in which to create the resource.
 DESCRIPTION
 }
 
@@ -39,7 +39,7 @@ variable "revision_mode" {
   type        = string
   nullable    = false
   description = <<DESCRIPTION
-The revisions operational mode for the Container App. Possible values include `Single` and `Multiple`. In `Single` mode, a single revision is in operation at any given time. In `Multiple` mode, more than one revision can be active at a time and can be configured with load distribution via the `traffic_weight` block in the `ingress` configuration.
+The revisions operational mode for the Container App. In `Single` mode, a single revision is in operation at any given time. In `Multiple` mode, more than one revision can be active at a time and can be configured with load distribution via the `traffic_weight` block in the `ingress` configuration.
 DESCRIPTION
 }
 
@@ -47,7 +47,7 @@ variable "tags" {
   type        = map(string)
   default     = null
   description = <<DESCRIPTION
-A mapping of tags to assign to the Container App.
+A mapping of tags which should be assigned to the resource.
 DESCRIPTION
 }
 
