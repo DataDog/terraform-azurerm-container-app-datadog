@@ -47,7 +47,7 @@ resource "azurerm_container_app" "this" {
         }
       }
       dynamic "ip_security_restriction" {
-        for_each = try(var.ingress.ip_security_restriction, null) != null ? var.ingress.ip_security_restriction : []
+        for_each = try([for e in var.ingress.ip_security_restriction : e], [])
         content {
           action           = ip_security_restriction.value.action
           description      = try(ip_security_restriction.value.description, null)
@@ -56,7 +56,7 @@ resource "azurerm_container_app" "this" {
         }
       }
       dynamic "traffic_weight" {
-        for_each = try(var.ingress.traffic_weight, null) != null ? var.ingress.traffic_weight : []
+        for_each = try([for e in var.ingress.traffic_weight : e], [])
         content {
           label           = try(traffic_weight.value.label, null)
           latest_revision = try(traffic_weight.value.latest_revision, null)
@@ -67,7 +67,7 @@ resource "azurerm_container_app" "this" {
     }
   }
   dynamic "registry" {
-    for_each = try(var.registry, null) != null ? var.registry : []
+    for_each = try([for e in var.registry : e], [])
     content {
       identity             = try(registry.value.identity, null)
       password_secret_name = try(registry.value.password_secret_name, null)
@@ -92,13 +92,13 @@ resource "azurerm_container_app" "this" {
     revision_suffix                  = try(var.template.revision_suffix, null)
     termination_grace_period_seconds = try(var.template.termination_grace_period_seconds, null)
     dynamic "azure_queue_scale_rule" {
-      for_each = try(var.template.azure_queue_scale_rule, null) != null ? var.template.azure_queue_scale_rule : []
+      for_each = try([for e in var.template.azure_queue_scale_rule : e], [])
       content {
         name         = azure_queue_scale_rule.value.name
         queue_length = azure_queue_scale_rule.value.queue_length
         queue_name   = azure_queue_scale_rule.value.queue_name
         dynamic "authentication" {
-          for_each = try(azure_queue_scale_rule.value.authentication, null) != null ? azure_queue_scale_rule.value.authentication : []
+          for_each = try([for e in azure_queue_scale_rule.value.authentication : e], [])
           content {
             secret_name       = authentication.value.secret_name
             trigger_parameter = authentication.value.trigger_parameter
@@ -116,7 +116,7 @@ resource "azurerm_container_app" "this" {
         memory  = container.value.memory
         name    = container.value.name
         dynamic "env" {
-          for_each = try(container.value.env, null) != null ? container.value.env : []
+          for_each = try([for e in container.value.env : e], [])
           content {
             name        = env.value.name
             secret_name = try(env.value.secret_name, null)
@@ -124,7 +124,7 @@ resource "azurerm_container_app" "this" {
           }
         }
         dynamic "liveness_probe" {
-          for_each = try(container.value.liveness_probe, null) != null ? container.value.liveness_probe : []
+          for_each = try([for e in container.value.liveness_probe : e], [])
           content {
             failure_count_threshold = try(liveness_probe.value.failure_count_threshold, null)
             host                    = try(liveness_probe.value.host, null)
@@ -135,7 +135,7 @@ resource "azurerm_container_app" "this" {
             timeout                 = try(liveness_probe.value.timeout, null)
             transport               = liveness_probe.value.transport
             dynamic "header" {
-              for_each = try(liveness_probe.value.header, null) != null ? liveness_probe.value.header : []
+              for_each = try([for e in liveness_probe.value.header : e], [])
               content {
                 name  = header.value.name
                 value = header.value.value
@@ -144,7 +144,7 @@ resource "azurerm_container_app" "this" {
           }
         }
         dynamic "readiness_probe" {
-          for_each = try(container.value.readiness_probe, null) != null ? container.value.readiness_probe : []
+          for_each = try([for e in container.value.readiness_probe : e], [])
           content {
             failure_count_threshold = try(readiness_probe.value.failure_count_threshold, null)
             host                    = try(readiness_probe.value.host, null)
@@ -156,7 +156,7 @@ resource "azurerm_container_app" "this" {
             timeout                 = try(readiness_probe.value.timeout, null)
             transport               = readiness_probe.value.transport
             dynamic "header" {
-              for_each = try(readiness_probe.value.header, null) != null ? readiness_probe.value.header : []
+              for_each = try([for e in readiness_probe.value.header : e], [])
               content {
                 name  = header.value.name
                 value = header.value.value
@@ -165,7 +165,7 @@ resource "azurerm_container_app" "this" {
           }
         }
         dynamic "startup_probe" {
-          for_each = try(container.value.startup_probe, null) != null ? container.value.startup_probe : []
+          for_each = try([for e in container.value.startup_probe : e], [])
           content {
             failure_count_threshold = try(startup_probe.value.failure_count_threshold, null)
             host                    = try(startup_probe.value.host, null)
@@ -176,7 +176,7 @@ resource "azurerm_container_app" "this" {
             timeout                 = try(startup_probe.value.timeout, null)
             transport               = startup_probe.value.transport
             dynamic "header" {
-              for_each = try(startup_probe.value.header, null) != null ? startup_probe.value.header : []
+              for_each = try([for e in startup_probe.value.header : e], [])
               content {
                 name  = header.value.name
                 value = header.value.value
@@ -185,7 +185,7 @@ resource "azurerm_container_app" "this" {
           }
         }
         dynamic "volume_mounts" {
-          for_each = try(container.value.volume_mounts, null) != null ? container.value.volume_mounts : []
+          for_each = try([for e in container.value.volume_mounts : e], [])
           content {
             name     = volume_mounts.value.name
             path     = volume_mounts.value.path
@@ -195,14 +195,14 @@ resource "azurerm_container_app" "this" {
       }
     }
     dynamic "custom_scale_rule" {
-      for_each = try(var.template.custom_scale_rule, null) != null ? var.template.custom_scale_rule : []
+      for_each = try([for e in var.template.custom_scale_rule : e], [])
       content {
         custom_rule_type = custom_scale_rule.value.custom_rule_type
         identity_id      = try(custom_scale_rule.value.identity_id, null)
         metadata         = custom_scale_rule.value.metadata
         name             = custom_scale_rule.value.name
         dynamic "authentication" {
-          for_each = try(custom_scale_rule.value.authentication, null) != null ? custom_scale_rule.value.authentication : []
+          for_each = try([for e in custom_scale_rule.value.authentication : e], [])
           content {
             secret_name       = authentication.value.secret_name
             trigger_parameter = authentication.value.trigger_parameter
@@ -211,12 +211,12 @@ resource "azurerm_container_app" "this" {
       }
     }
     dynamic "http_scale_rule" {
-      for_each = try(var.template.http_scale_rule, null) != null ? var.template.http_scale_rule : []
+      for_each = try([for e in var.template.http_scale_rule : e], [])
       content {
         concurrent_requests = http_scale_rule.value.concurrent_requests
         name                = http_scale_rule.value.name
         dynamic "authentication" {
-          for_each = try(http_scale_rule.value.authentication, null) != null ? http_scale_rule.value.authentication : []
+          for_each = try([for e in http_scale_rule.value.authentication : e], [])
           content {
             secret_name       = authentication.value.secret_name
             trigger_parameter = try(authentication.value.trigger_parameter, null)
@@ -234,7 +234,7 @@ resource "azurerm_container_app" "this" {
         memory  = try(init_container.value.memory, null)
         name    = init_container.value.name
         dynamic "env" {
-          for_each = try(init_container.value.env, null) != null ? init_container.value.env : []
+          for_each = try([for e in init_container.value.env : e], [])
           content {
             name        = env.value.name
             secret_name = try(env.value.secret_name, null)
@@ -242,7 +242,7 @@ resource "azurerm_container_app" "this" {
           }
         }
         dynamic "volume_mounts" {
-          for_each = try(init_container.value.volume_mounts, null) != null ? init_container.value.volume_mounts : []
+          for_each = try([for e in init_container.value.volume_mounts : e], [])
           content {
             name     = volume_mounts.value.name
             path     = volume_mounts.value.path
@@ -252,12 +252,12 @@ resource "azurerm_container_app" "this" {
       }
     }
     dynamic "tcp_scale_rule" {
-      for_each = try(var.template.tcp_scale_rule, null) != null ? var.template.tcp_scale_rule : []
+      for_each = try([for e in var.template.tcp_scale_rule : e], [])
       content {
         concurrent_requests = tcp_scale_rule.value.concurrent_requests
         name                = tcp_scale_rule.value.name
         dynamic "authentication" {
-          for_each = try(tcp_scale_rule.value.authentication, null) != null ? tcp_scale_rule.value.authentication : []
+          for_each = try([for e in tcp_scale_rule.value.authentication : e], [])
           content {
             secret_name       = authentication.value.secret_name
             trigger_parameter = try(authentication.value.trigger_parameter, null)
