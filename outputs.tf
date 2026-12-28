@@ -5,7 +5,7 @@
 
 output "container_app_environment_id" {
   description = <<DESCRIPTION
-The ID of the Container App Environment to host this Container App.
+The ID of the Container App Environment within which this Container App should exist.
 DESCRIPTION
   value       = azurerm_container_app.this.container_app_environment_id
 }
@@ -41,7 +41,7 @@ DESCRIPTION
 
 output "location" {
   description = <<DESCRIPTION
-The location this Container App is deployed in. This is the same as the Environment in which it is deployed.
+The Azure Region in which the resource exists.
 DESCRIPTION
   value       = azurerm_container_app.this.location
 }
@@ -69,21 +69,21 @@ DESCRIPTION
 
 output "resource_group_name" {
   description = <<DESCRIPTION
-The name of the resource group in which the Container App Environment is to be created. Changing this forces a new resource to be created.
+The name of the resource group in which to create the resource.
 DESCRIPTION
   value       = azurerm_container_app.this.resource_group_name
 }
 
 output "revision_mode" {
   description = <<DESCRIPTION
-The revisions operational mode for the Container App. Possible values include `Single` and `Multiple`. In `Single` mode, a single revision is in operation at any given time. In `Multiple` mode, more than one revision can be active at a time and can be configured with load distribution via the `traffic_weight` block in the `ingress` configuration.
+The revisions operational mode for the Container App. In `Single` mode, a single revision is in operation at any given time. In `Multiple` mode, more than one revision can be active at a time and can be configured with load distribution via the `traffic_weight` block in the `ingress` configuration.
 DESCRIPTION
   value       = azurerm_container_app.this.revision_mode
 }
 
 output "tags" {
   description = <<DESCRIPTION
-A mapping of tags to assign to the Container App.
+A mapping of tags which should be assigned to the resource.
 DESCRIPTION
   value       = azurerm_container_app.this.tags
 }
